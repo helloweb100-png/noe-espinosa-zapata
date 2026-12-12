@@ -68,15 +68,8 @@ html:not(.js) .cargador{display:none}
 .cargador__centro{display:flex;flex-direction:column;align-items:center;gap:.9rem;position:relative}
 .cargador__marco{position:relative;width:150px;height:170px;display:grid;place-items:center}
 .cargador__anillo{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:1.5px solid var(--cielo);animation:respiraAnillo 1.9s var(--io) both}
-.cargador__arbol{width:120px;height:auto}
-.cargador .ramas path{stroke-dashoffset:1;animation:dibuja .8s var(--out) both}
-.cargador .ramas path:nth-child(1){animation-delay:0s}
-.cargador .ramas path:nth-child(2){animation-delay:.25s}
-.cargador .ramas path:nth-child(3){animation-delay:.3s}
-.cargador .ramas path:nth-child(4){animation-delay:.35s}
-.cargador .ramas path:nth-child(5){animation-delay:.5s}
-.cargador .ramas path:nth-child(6){animation-delay:.55s}
-.cargador .hoja{animation:hojaEntra .7s cubic-bezier(.34,1.56,.64,1) both,hojaMece 6s ease-in-out infinite alternate;animation-delay:calc(.7s + var(--i)*.07s),calc(var(--i)*-.45s)}
+.cargador__logo{width:122px;height:auto;animation:logoEntra 1s var(--out) both}
+@keyframes logoEntra{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
 .cargador__num{font:500 2.4rem/1 var(--serif);color:var(--prof);font-variant-numeric:tabular-nums}
 .cargador__num::after{content:"%";font-size:1rem;margin-left:.15rem;color:var(--tx2)}
 .cargador__txt{font-size:.8rem;letter-spacing:.06em;color:var(--tx2)}
@@ -89,7 +82,10 @@ html:not(.js) .cargador{display:none}
 .cab{position:fixed;top:12px;left:50%;translate:-50% 0;width:min(1120px,calc(100% - 24px));z-index:200;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem .5rem .5rem .9rem;border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 40px -18px rgba(11,33,97,.35);transition:padding .4s var(--out),top .4s var(--out),background .5s,color .5s,border-color .5s}
 .cab.compacto{top:8px;padding-block:.35rem}
 .cab__marca{display:flex;align-items:center;gap:.6rem;min-width:0}
-.cab__logo svg{height:36px;width:auto}
+.cab__logo img{height:34px;width:auto}
+.cab__logo .l-osc{display:none}
+.cab.osc .cab__logo .l-clr{display:none}
+.cab.osc .cab__logo .l-osc{display:block}
 .cab__nombre{display:flex;flex-direction:column;line-height:1.1}
 .cab__nombre strong{font:600 1.05rem var(--serif);white-space:nowrap}
 .cab__nombre small{display:none;font-size:.68rem;letter-spacing:.06em;color:var(--tx2);transition:color .5s}
@@ -178,8 +174,9 @@ html.js .rv.vis,html.js .rv-izq.vis,html.js .rv-der.vis,html.js .rv-zoom.vis{opa
 .punto--1{--c:var(--lila);--per:28s}
 .punto--2{--c:var(--menta);--per:40s;animation-direction:reverse}
 .punto--3{--c:var(--coral);--per:55s}
-.orbita__arbol{position:absolute;left:27%;top:20%;width:46%;animation:respira 6s ease-in-out infinite}
+.orbita__arbol{position:absolute;left:21%;top:50%;translate:0 -50%;width:58%;animation:respira 6s ease-in-out infinite}
 .orbita__arbol .arbol{width:100%;height:auto}
+.hero__logo{width:100%;height:auto}
 .hero__arbol .ramas path{stroke-dashoffset:1;animation:dibuja 1s var(--out) both}
 .hero__arbol .ramas path:nth-child(1){animation-delay:2s}
 .hero__arbol .ramas path:nth-child(2){animation-delay:2.35s}
@@ -192,7 +189,7 @@ html.js .rv.vis,html.js .rv-izq.vis,html.js .rv-der.vis,html.js .rv-zoom.vis{opa
 .hc{position:absolute;left:50%;top:26%;width:14px;height:9px;border-radius:50% 50% 50% 0;background:var(--c);opacity:0;animation:caer 7s ease-in forwards}
 .chip-v{position:absolute;margin:0;display:flex;align-items:center;gap:.5rem;padding:.55rem .9rem;border-radius:999px;font:700 .74rem/1 var(--sans);color:var(--prof);background:rgba(255,255,255,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);box-shadow:0 14px 34px -16px rgba(11,33,97,.4);animation:flota 7s ease-in-out infinite;white-space:nowrap;z-index:3}
 .chip-v--1{left:-8%;top:8%}
-.chip-v--2{right:-8%;top:46%;animation-delay:-2.3s}
+.chip-v--2{right:-8%;top:60%;animation-delay:-2.3s}
 .chip-v--3{left:-2%;bottom:6%;animation-delay:-4.6s}
 .chip-v__ic{width:10px;height:10px;border-radius:50%;background:var(--menta);box-shadow:0 0 0 4px rgba(77,184,164,.25)}
 .chip-v__ic--b{background:var(--azulh);box-shadow:0 0 0 4px rgba(91,147,230,.25)}
@@ -210,6 +207,12 @@ html.js .rvh{animation:subeSuave 1s var(--out) both;animation-delay:calc(2s + va
 .hero__cta{display:flex;flex-wrap:wrap;gap:.8rem}
 .estado{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem .95rem;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--tx2);background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(10px)}
 .estado--osc{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.85)}
+.avales{display:flex;flex-wrap:wrap;gap:.6rem}
+.avales li{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.3;color:var(--prof);background:rgba(255,255,255,.62);border:1px solid rgba(31,85,192,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.avales li svg{flex:none;color:var(--azul)}
+.avales a{color:var(--azul)}
+.avales a span{display:inline-block;transition:transform .4s var(--out)}
+.avales a:hover span{transform:translateX(5px)}
 .estado__punto{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:#2EBE7B}
 .estado__punto::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #2EBE7B;animation:pulso 2s ease-out infinite}
 .scroll-ind{display:none;position:absolute;left:50%;bottom:20px;translate:-50% 0;z-index:2;flex-direction:column;align-items:center;gap:.5rem;font:700 .65rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--tx2)}
@@ -316,6 +319,21 @@ html.js .rvh{animation:subeSuave 1s var(--out) both;animation-delay:calc(2s + va
 .serv__fin-t{font:400 1.55rem/1.25 var(--serif)}
 
 /* ==========================================================================
+   5b · PERITAJES Y PERFILES
+   ========================================================================== */
+.eval{background:var(--hielo)}
+.eval__grid{display:grid;gap:1.4rem}
+.eval__card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;padding:clamp(1.7rem,4vw,2.5rem);border-radius:var(--r3);background:#fff;border:1px solid rgba(31,85,192,.12);box-shadow:var(--sombra);overflow:hidden}
+.eval__card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+.eval__ico{flex:none;width:88px;height:88px;display:grid;place-items:center;border-radius:26px;background:color-mix(in srgb,var(--c) 22%,#fff)}
+.eval__ico svg{width:64px;height:64px}
+.eval__card p{color:var(--tx2);max-width:46ch}
+.eval__card .tags{margin-top:0}
+.eval__card .btn{margin-top:auto}
+.eval__nota{text-align:center;margin-top:2rem;color:var(--tx2)}
+@media (min-width:720px){.eval__grid{grid-template-columns:1fr 1fr;align-items:stretch}}
+
+/* ==========================================================================
    6 · PARA QUIÉN
    ========================================================================== */
 .para{background:var(--crema)}
@@ -404,6 +422,9 @@ html.pin-camino .camino .hoja:not(.on){scale:0}
 .noe__txt{max-width:56ch;color:var(--tx2)}
 .insignia{display:inline-flex;align-items:center;gap:.8rem;padding:.8rem 1.2rem;border-radius:var(--r1);margin:1.4rem 0 0;font-size:.88rem;font-weight:600;color:var(--prof)}
 .insignia svg{flex:none;color:var(--azul)}
+.insignia span{display:flex;flex-direction:column;line-height:1.25}
+.insignia strong{font-size:1.05rem;font-weight:700}
+.insignia small{font-size:.8rem;font-weight:500;color:var(--tx2)}
 .firma{width:min(440px,100%);height:auto;margin:1rem 0 .4rem}
 .firma text{font:italic 400 54px var(--serif);fill:var(--azul);stroke:var(--azul);stroke-width:1.2}
 html.js .firma text{stroke-dasharray:3000;stroke-dashoffset:3000;fill-opacity:0}
@@ -518,7 +539,7 @@ html.js .hor__reloj.vis .arco-h--sab{transition-delay:.9s,.9s}
 html.js .wm .l>span{transform:translateY(110%);transition:transform 1s var(--out) calc(var(--li)*.04s)}
 html.js .wm.vis .l>span{transform:none}
 .pie__grid{display:grid;gap:2.2rem}
-.pie__arbol svg{height:92px;width:auto;margin-bottom:1rem}
+.pie__logo{width:min(250px,72%);height:auto;margin-bottom:1.1rem;transform-origin:left center}
 .pie__marca p{max-width:34ch;color:rgba(255,255,255,.75);margin-bottom:1.3rem;font-size:.95rem}
 .pie__col h3{font:700 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cielo);margin-bottom:.9rem}
 .pie__col a,.pie__col li,.pie__col p{display:block;color:rgba(255,255,255,.78);font-size:.95rem;line-height:1.6;margin-bottom:.35rem}
@@ -720,7 +741,7 @@ html.pin .esp__t p{font-size:.88rem}
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline: view()){
     .mani__comilla{animation:comillaV linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-    .pie__arbol{animation:arbolV linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+    .pie__logo{animation:arbolV linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
     @keyframes comillaV{from{transform:translateY(-60px) rotate(-6deg)}to{transform:translateY(60px) rotate(6deg)}}
     @keyframes arbolV{from{transform:scale(.7);opacity:.3}to{transform:scale(1);opacity:1}}
   }
